@@ -1,48 +1,79 @@
-<svg fill="none" viewBox="0 0 800 120" width="100%" height="120" xmlns="http://www.w3.org/2000/svg">
-  <foreignObject width="100%" height="100%">
-    <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; background-color: #121619;">
-      <style>
-        @keyframes typing {
-          from { width: 0; }
-          to { width: 100%; } 
-        }
-        @keyframes blink {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0; }
-        }
-        
-        .terminal-box {
-          font-family: 'Fira Code', monospace; 
-          font-size: 32px; 
-          background-color: #121619; 
-          color: #7ee787; 
-          border: 1px solid #30363d; 
-          padding: 10px 20px; 
-          border-radius: 10px; 
-          box-shadow: 0 4px 10px rgba(0,0,0,0.5); 
-          display: inline-flex; /* Use flex to align text and cursor */
-          align-items: center;
-          white-space: nowrap; 
-          overflow: hidden; 
-        }
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="120" viewBox="0 0 800 120" role="img" aria-labelledby="title">
+  <title id="title">howdy, glad you're here. sup developer. lookin good bro</title>
+  <style>
+    @keyframes blink { 50% { opacity: 0; } }
+    .cursor { animation: blink 1.1s step-end infinite; }
+    .line { visibility: hidden; }
+    .line:first-of-type { visibility: visible; }
 
-        .typing-text {
-          display: inline-block;
-          overflow: hidden;
-          width: 0;
-          animation: typing 2s steps(18, end) forwards; /* Typing executes ONCE */
-        }
+    @keyframes show0 {
+      0% { visibility: hidden; }
+      0.00000% { visibility: visible; }
+      33.33333% { visibility: hidden; }
+    }
+    .line0 { animation: show0 15s step-end infinite; }
 
-        .cursor {
-          display: inline-block;
-          margin-left: 2px; /* Small gap between text and cursor */
-          color: #7ee787; /* Match text color */
-          animation: blink 0.75s step-end infinite; /* Blink loops FOREVER */
-        }
-      </style>
-      <div class="terminal-box">
-        <span class="typing-text">> HOWDY DEVELOPER!</span><span class="cursor">|</span>
-      </div>
-    </div>
-  </foreignObject>
+    @keyframes show1 {
+      0% { visibility: hidden; }
+      33.33333% { visibility: visible; }
+      66.66667% { visibility: hidden; }
+    }
+    .line1 { animation: show1 15s step-end infinite; }
+
+    @keyframes show2 {
+      0% { visibility: hidden; }
+      66.66667% { visibility: visible; }
+      100.00000% { visibility: hidden; }
+    }
+    .line2 { animation: show2 15s step-end infinite; }
+
+    @keyframes type {
+      0%, 4% { transform: translateX(0); }
+      16% { transform: translateX(120px); animation-timing-function: step-end; }
+      21% { transform: translateX(120px); animation-timing-function: steps(18); }
+      48%, 84% { transform: translateX(480px); animation-timing-function: steps(24); }
+      99%, 100% { transform: translateX(0); }
+    }
+    .cover { animation: type 5s steps(6) infinite; }
+    @keyframes type1 {
+      0%, 4% { transform: translateX(0); }
+      35%, 84% { transform: translateX(280px); }
+      99%, 100% { transform: translateX(0); }
+    }
+    .line1 .cover { animation: type1 5s steps(14) infinite; }
+    @keyframes type2 {
+      0%, 4% { transform: translateX(0); }
+      35%, 84% { transform: translateX(300px); }
+      99%, 100% { transform: translateX(0); }
+    }
+    .line2 .cover { animation: type2 5s steps(15) infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .line, .line .cover, .cursor { animation: none; }
+    }
+  </style>
+  <rect width="800" height="120" fill="#191b1d"/>
+  <g class="line line0" transform="translate(150)">
+    <path d="M-32 51l11 9-11 9" fill="none" stroke="#f8ac79" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text y="70" font-family="ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="33.33" fill="#f3ede1" textLength="480" lengthAdjust="spacingAndGlyphs">howdy, glad you're here.</text>
+    <g class="cover" transform="translate(480)">
+      <rect width="510" height="120" fill="#191b1d"/>
+      <rect class="cursor" x="3" y="73" width="17" height="4" fill="#f8ac79"/>
+    </g>
+  </g>
+  <g class="line line1" transform="translate(150)">
+    <path d="M-32 51l11 9-11 9" fill="none" stroke="#f8ac79" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text y="70" font-family="ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="33.33" fill="#f3ede1" textLength="280" lengthAdjust="spacingAndGlyphs">sup developer.</text>
+    <g class="cover" transform="translate(280)">
+      <rect width="510" height="120" fill="#191b1d"/>
+      <rect class="cursor" x="3" y="73" width="17" height="4" fill="#f8ac79"/>
+    </g>
+  </g>
+  <g class="line line2" transform="translate(150)">
+    <path d="M-32 51l11 9-11 9" fill="none" stroke="#f8ac79" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text y="70" font-family="ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="33.33" fill="#f3ede1" textLength="300" lengthAdjust="spacingAndGlyphs">lookin good bro.</text>
+    <g class="cover" transform="translate(300)">
+      <rect width="510" height="120" fill="#191b1d"/>
+      <rect class="cursor" x="3" y="73" width="17" height="4" fill="#f8ac79"/>
+    </g>
+  </g>
 </svg>
